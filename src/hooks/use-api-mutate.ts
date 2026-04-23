@@ -24,7 +24,7 @@ export const useApiMutate = <TData, TVariables = unknown>({
   // can remove this if backend has consistent error response with descriptive message and status code
   entity?: string
 }) => {
-  const { token } = useAuthContext()
+  const { token, logout } = useAuthContext()
   const snack = useSnackbarContext()
 
   const authorizationHeader = token ? { Authorization: `Bearer ${token}` } : {}
@@ -43,7 +43,7 @@ export const useApiMutate = <TData, TVariables = unknown>({
       } catch (error) {
         handleApiError({
           error,
-          logout: () => {},
+          logout,
           showSnackbarOnError,
           snackError: (message) =>
             snack.showSnackbar({ variant: 'error', message }),

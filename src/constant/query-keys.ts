@@ -1,1 +1,5 @@
-export const QUERY_KEYS = {}
+export const QUERY_KEYS = {
+  PROFILE: {
+    base: () => ['profile'],
+  },
+}

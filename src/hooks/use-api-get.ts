@@ -17,7 +17,7 @@ export const useApiGet = <T>({
   path: string
   queryOptions?: Omit<UseQueryOptions<ApiResponse<T>>, 'queryKey' | 'queryFn'>
 }) => {
-  const { token } = useAuthContext()
+  const { token, logout } = useAuthContext()
   const snack = useSnackbarContext()
 
   const authorizationHeader = token ? { Authorization: `Bearer ${token}` } : {}
@@ -38,7 +38,7 @@ export const useApiGet = <T>({
       } catch (error) {
         handleApiError({
           error,
-          logout: () => {},
+          logout,
           showSnackbarOnError: false,
           snackError: (message) =>
             snack.showSnackbar({ variant: 'error', message }),

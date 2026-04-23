@@ -10,6 +10,7 @@ import {
   ListItemIcon,
   Menu,
   MenuItem,
+  Skeleton,
   Stack,
   Toolbar,
   Tooltip,
@@ -21,6 +22,10 @@ import Sidebar from './Sidebar'
 import { API_PATHS, PAGE_PATHS } from '../../constant/paths'
 import { useApiMutate } from '../../hooks/use-api-mutate'
 import { useSnackbarContext } from '../../provider/snackbar/snackbar-context'
+import { useApiGet } from '../../hooks/use-api-get'
+import { QUERY_KEYS } from '../../constant/query-keys'
+import type { UserModel } from '../../types/type-model'
+import { getFirstCapital } from '../../utils/func'
 
 export default function DashboardLayout() {
   const navigate = useNavigate()
@@ -29,6 +34,13 @@ export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+
+  const { data: profileData, isFetching: isProfileLoading } =
+    useApiGet<UserModel>({
+      path: API_PATHS.PROFILE,
+      queryKey: QUERY_KEYS.PROFILE.base(),
+      params: {},
+    })
 
   const { mutate: submitLogout, isPending: isLogoutPending } = useApiMutate({
     path: API_PATHS.LOGOUT,
@@ -45,6 +57,9 @@ export default function DashboardLayout() {
       },
     },
   })
+
+  const isLoading = isProfileLoading
+  const profile = profileData?.data
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#f4f6fb' }}>
@@ -99,22 +114,26 @@ export default function DashboardLayout() {
                 gap: 2,
               }}
             >
-              <Tooltip title="Account">
-                <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
-                  <Avatar
-                    sx={{
-                      width: 34,
-                      height: 34,
-                      bgcolor: 'white',
-                      color: '#764ba2',
-                      fontSize: 14,
-                      fontWeight: 700,
-                    }}
-                  >
-                    SS
-                  </Avatar>
-                </IconButton>
-              </Tooltip>
+              {isLoading ? (
+                <Skeleton variant="circular" width={34} height={34} />
+              ) : (
+                <Tooltip title="Account">
+                  <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
+                    <Avatar
+                      sx={{
+                        width: 34,
+                        height: 34,
+                        bgcolor: 'white',
+                        color: '#764ba2',
+                        fontSize: 14,
+                        fontWeight: 700,
+                      }}
+                    >
+                      {getFirstCapital(profile?.name || '')}
+                    </Avatar>
+                  </IconButton>
+                </Tooltip>
+              )}
             </Stack>
 
             <Menu
@@ -126,9 +145,11 @@ export default function DashboardLayout() {
             >
               <MenuItem disabled>
                 <Stack>
-                  <Typography variant="subtitle2">Super Saiyan</Typography>
+                  <Typography variant="subtitle2">
+                    {profile?.role} - {profile?.name}
+                  </Typography>
                   <Typography variant="caption" color="text.secondary">
-                    admin@oprekan.com
+                    {profile?.email}
                   </Typography>
                 </Stack>
               </MenuItem>

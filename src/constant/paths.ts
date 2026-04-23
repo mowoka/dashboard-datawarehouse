@@ -1,5 +1,6 @@
 export const API_PATHS = {
   LOGIN: '/auth/login',
+  LOGOUT: '/auth/logout',
 }
 
 export const PAGE_PATHS = {

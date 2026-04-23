@@ -4,6 +4,7 @@ import {
   AppBar,
   Avatar,
   Box,
+  CircularProgress,
   Divider,
   IconButton,
   ListItemIcon,
@@ -17,20 +18,33 @@ import {
 import { Logout, Menu as MenuIcon } from '@mui/icons-material'
 import { useAuthContext } from '../../provider/auth/auth-context'
 import Sidebar from './Sidebar'
-import { PAGE_PATHS } from '../../constant/paths'
+import { API_PATHS, PAGE_PATHS } from '../../constant/paths'
+import { useApiMutate } from '../../hooks/use-api-mutate'
+import { useSnackbarContext } from '../../provider/snackbar/snackbar-context'
 
 export default function DashboardLayout() {
   const navigate = useNavigate()
   const { logout } = useAuthContext()
+  const snack = useSnackbarContext()
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
 
-  const handleLogout = () => {
-    setAnchorEl(null)
-    logout()
-    navigate(PAGE_PATHS.LOGIN)
-  }
+  const { mutate: submitLogout, isPending: isLogoutPending } = useApiMutate({
+    path: API_PATHS.LOGOUT,
+    mutationOptions: {
+      onSuccess: () => {
+        logout()
+        navigate(PAGE_PATHS.LOGIN)
+      },
+      onError: async (res) => {
+        snack.showSnackbar({
+          variant: 'error',
+          message: res.message || 'Logout failed',
+        })
+      },
+    },
+  })
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#f4f6fb' }}>
@@ -119,9 +133,16 @@ export default function DashboardLayout() {
                 </Stack>
               </MenuItem>
               <Divider />
-              <MenuItem onClick={handleLogout}>
+              <MenuItem
+                onClick={() => submitLogout(null)}
+                disabled={isLogoutPending}
+              >
                 <ListItemIcon>
-                  <Logout fontSize="small" />
+                  {isLogoutPending ? (
+                    <CircularProgress size={20} />
+                  ) : (
+                    <Logout fontSize="small" />
+                  )}
                 </ListItemIcon>
                 Logout
               </MenuItem>

@@ -1,8 +1,16 @@
 import { Box, Container, Paper } from '@mui/material'
 import LoginForm from '../components/Login/Form'
 import { Header } from '../components/Login/Header'
+import { useAuthContext } from '../provider/auth/auth-context'
+import { Navigate } from 'react-router-dom'
 
 export default function LoginPage() {
+  const { token } = useAuthContext()
+
+  if (token) {
+    return <Navigate to="/dashboard" replace />
+  }
+
   return (
     <Box
       sx={{

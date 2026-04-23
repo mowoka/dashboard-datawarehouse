@@ -6,8 +6,6 @@ import { DEFAULT_STALE_TIME } from '../config/query-client'
 import { useSnackbarContext } from '../provider/snackbar/snackbar-context'
 import { useAuthContext } from '../provider/auth/auth-context'
 
-// ! TODO: implement auth token here
-
 export const useApiGet = <T>({
   queryKey,
   params,

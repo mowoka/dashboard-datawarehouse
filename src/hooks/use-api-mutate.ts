@@ -6,8 +6,6 @@ import type { AxiosRequestConfig } from 'axios'
 import { useSnackbarContext } from '../provider/snackbar/snackbar-context'
 import { useAuthContext } from '../provider/auth/auth-context'
 
-// ! TODO: implement auth token here
-
 export const useApiMutate = <TData, TVariables = unknown>({
   path,
   method = 'post',

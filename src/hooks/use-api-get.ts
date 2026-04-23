@@ -3,9 +3,11 @@ import { useQuery, type UseQueryOptions } from '@tanstack/react-query'
 import type { ApiResponse } from './types'
 import { axiosInstance } from '../utils/axiosInstance'
 import { DEFAULT_STALE_TIME } from '../config/query-client'
+import { useSnackbarContext } from '../provider/snackbar/snackbar-context'
+import { useAuthContext } from '../provider/auth/auth-context'
 
 // ! TODO: implement auth token here
-// ! TODO: implement snackbar error here
+
 export const useApiGet = <T>({
   queryKey,
   params,
@@ -17,6 +19,11 @@ export const useApiGet = <T>({
   path: string
   queryOptions?: Omit<UseQueryOptions<ApiResponse<T>>, 'queryKey' | 'queryFn'>
 }) => {
+  const { token } = useAuthContext()
+  const snack = useSnackbarContext()
+
+  const authorizationHeader = token ? { Authorization: `Bearer ${token}` } : {}
+
   return useQuery<ApiResponse<T>>({
     queryKey,
     retry: false,
@@ -25,7 +32,7 @@ export const useApiGet = <T>({
         const response = await axiosInstance.get<ApiResponse<T>>(path, {
           params,
           headers: {
-            Authorization: `Bearer token`,
+            ...authorizationHeader,
           },
         })
 
@@ -35,7 +42,8 @@ export const useApiGet = <T>({
           error,
           logout: () => {},
           showSnackbarOnError: false,
-          snackError: () => {},
+          snackError: (message) =>
+            snack.showSnackbar({ variant: 'error', message }),
           entity: undefined,
         })
       }

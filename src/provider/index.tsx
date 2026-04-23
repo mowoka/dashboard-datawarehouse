@@ -1,3 +1,4 @@
+import { AuthProvider } from './auth/auth-provider'
 import { SnackbarProvider } from './snackbar/snackbar'
 
 interface IProviderProps {
@@ -7,7 +8,9 @@ interface IProviderProps {
 export default function Provider({ children }: IProviderProps) {
   return (
     <>
-      <SnackbarProvider>{children}</SnackbarProvider>
+      <SnackbarProvider>
+        <AuthProvider>{children}</AuthProvider>
+      </SnackbarProvider>
     </>
   )
 }

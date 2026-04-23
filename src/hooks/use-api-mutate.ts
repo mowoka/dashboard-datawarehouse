@@ -3,9 +3,10 @@ import { axiosInstance } from '../utils/axiosInstance'
 import { type ApiResponse } from './types'
 import { handleApiError } from './error-handler'
 import type { AxiosRequestConfig } from 'axios'
+import { useSnackbarContext } from '../provider/snackbar/snackbar-context'
+import { useAuthContext } from '../provider/auth/auth-context'
 
 // ! TODO: implement auth token here
-// ! TODO : implement snackbar error here
 
 export const useApiMutate = <TData, TVariables = unknown>({
   path,
@@ -25,6 +26,11 @@ export const useApiMutate = <TData, TVariables = unknown>({
   // can remove this if backend has consistent error response with descriptive message and status code
   entity?: string
 }) => {
+  const { token } = useAuthContext()
+  const snack = useSnackbarContext()
+
+  const authorizationHeader = token ? { Authorization: `Bearer ${token}` } : {}
+
   return useMutation<ApiResponse<TData>, Error, TVariables>({
     mutationFn: async (variables) => {
       try {
@@ -32,7 +38,7 @@ export const useApiMutate = <TData, TVariables = unknown>({
           method,
           url: path,
           data: variables,
-          headers: { Authorization: `Bearer token` },
+          headers: { ...authorizationHeader },
         })
 
         return response.data
@@ -41,7 +47,8 @@ export const useApiMutate = <TData, TVariables = unknown>({
           error,
           logout: () => {},
           showSnackbarOnError,
-          snackError: () => {},
+          snackError: (message) =>
+            snack.showSnackbar({ variant: 'error', message }),
           entity,
         })
       }

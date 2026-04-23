@@ -1,0 +1,139 @@
+import { useState } from 'react'
+import { Outlet, useNavigate } from 'react-router-dom'
+import {
+  AppBar,
+  Avatar,
+  Box,
+  Divider,
+  IconButton,
+  ListItemIcon,
+  Menu,
+  MenuItem,
+  Stack,
+  Toolbar,
+  Tooltip,
+  Typography,
+} from '@mui/material'
+import { Logout, Menu as MenuIcon } from '@mui/icons-material'
+import { useAuthContext } from '../../provider/auth/auth-context'
+import Sidebar from './Sidebar'
+import { PAGE_PATHS } from '../../constant/paths'
+
+export default function DashboardLayout() {
+  const navigate = useNavigate()
+  const { logout } = useAuthContext()
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+
+  const handleLogout = () => {
+    setAnchorEl(null)
+    logout()
+    navigate(PAGE_PATHS.LOGIN)
+  }
+
+  return (
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#f4f6fb' }}>
+      <Sidebar
+        open={sidebarOpen}
+        mobileOpen={mobileOpen}
+        onToggle={() => setSidebarOpen((prev) => !prev)}
+        onMobileClose={() => setMobileOpen(false)}
+      />
+
+      <Box
+        sx={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          transition: (theme) =>
+            theme.transitions.create('margin', {
+              easing: theme.transitions.easing.sharp,
+              duration: sidebarOpen
+                ? theme.transitions.duration.enteringScreen
+                : theme.transitions.duration.leavingScreen,
+            }),
+        }}
+      >
+        {/* Topbar */}
+        <AppBar
+          position="sticky"
+          elevation={0}
+          sx={{
+            background: 'linear-gradient(135deg, #764ba2 0%, #667eea 100%)',
+            color: 'white',
+          }}
+        >
+          <Toolbar>
+            {/* Mobile menu button */}
+            <IconButton
+              edge="start"
+              onClick={() => setMobileOpen(true)}
+              sx={{ mr: 2, display: { md: 'none' }, color: 'white' }}
+            >
+              <MenuIcon />
+            </IconButton>
+
+            <Box sx={{ flex: 1 }} />
+
+            <Stack
+              sx={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 2,
+              }}
+            >
+              <Tooltip title="Account">
+                <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
+                  <Avatar
+                    sx={{
+                      width: 34,
+                      height: 34,
+                      bgcolor: 'white',
+                      color: '#764ba2',
+                      fontSize: 14,
+                      fontWeight: 700,
+                    }}
+                  >
+                    SS
+                  </Avatar>
+                </IconButton>
+              </Tooltip>
+            </Stack>
+
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={() => setAnchorEl(null)}
+              transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+              anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+            >
+              <MenuItem disabled>
+                <Stack>
+                  <Typography variant="subtitle2">Super Saiyan</Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    admin@oprekan.com
+                  </Typography>
+                </Stack>
+              </MenuItem>
+              <Divider />
+              <MenuItem onClick={handleLogout}>
+                <ListItemIcon>
+                  <Logout fontSize="small" />
+                </ListItemIcon>
+                Logout
+              </MenuItem>
+            </Menu>
+          </Toolbar>
+        </AppBar>
+
+        {/* Page content */}
+        <Box component="main" sx={{ flex: 1, p: 3, overflow: 'auto' }}>
+          <Outlet />
+        </Box>
+      </Box>
+    </Box>
+  )
+}

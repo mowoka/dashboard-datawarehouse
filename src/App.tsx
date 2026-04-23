@@ -1,15 +1,23 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
+import ProductPage from './pages/ProductPage'
+import InventoryPage from './pages/InventoryPage'
 import { PrivateRoute } from './components/PrivateRoute'
+import DashboardLayout from './components/layout/DashboardLayout'
+import { PAGE_PATHS } from './constant/paths'
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
-      <Route path="/login" element={<LoginPage />} />
+      <Route path="/" element={<Navigate to={PAGE_PATHS.LOGIN} replace />} />
+      <Route path={PAGE_PATHS.LOGIN} element={<LoginPage />} />
       <Route element={<PrivateRoute />}>
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route element={<DashboardLayout />}>
+          <Route path={PAGE_PATHS.DASHBOARD} element={<DashboardPage />} />
+          <Route path={PAGE_PATHS.PRODUCT} element={<ProductPage />} />
+          <Route path={PAGE_PATHS.INVENTORY} element={<InventoryPage />} />
+        </Route>
       </Route>
     </Routes>
   )

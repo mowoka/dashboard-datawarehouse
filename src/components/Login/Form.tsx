@@ -15,7 +15,7 @@ import * as yup from 'yup'
 import { useSnackbarContext } from '../../provider/snackbar/snackbar-context'
 import { loginSchema } from '../../constant/login-schema'
 import { useApiMutate } from '../../hooks/use-api-mutate'
-import { API_PATHS } from '../../constant/paths'
+import { API_PATHS, PAGE_PATHS } from '../../constant/paths'
 import { useAuthContext } from '../../provider/auth/auth-context'
 import { useNavigate } from 'react-router-dom'
 
@@ -34,7 +34,7 @@ export default function LoginForm() {
       onSuccess: async (res) => {
         console.log({ token: res.data.token })
         login(res.data.token)
-        navigate('/dashboard')
+        navigate(PAGE_PATHS.DASHBOARD)
       },
       onError: async (res) => {
         snack.showSnackbar({

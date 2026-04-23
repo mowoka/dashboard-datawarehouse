@@ -1,4 +1,11 @@
-import { Box, Button, IconButton, InputAdornment, Stack } from '@mui/material'
+import {
+  Box,
+  Button,
+  CircularProgress,
+  IconButton,
+  InputAdornment,
+  Stack,
+} from '@mui/material'
 import FormField from '../FormField'
 import { useState } from 'react'
 import { Visibility, VisibilityOff } from '@mui/icons-material'
@@ -7,13 +14,37 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { useSnackbarContext } from '../../provider/snackbar/snackbar-context'
 import { loginSchema } from '../../constant/login-schema'
-// import { useNavigate } from 'react-router-dom'
+import { useApiMutate } from '../../hooks/use-api-mutate'
+import { API_PATHS } from '../../constant/paths'
+import { useAuthContext } from '../../provider/auth/auth-context'
+import { useNavigate } from 'react-router-dom'
 
 export type LoginFormData = yup.InferType<typeof loginSchema>
 
 export default function LoginForm() {
-  // const navigate = useNavigate()
+  const navigate = useNavigate()
+  const { login } = useAuthContext()
   const snack = useSnackbarContext()
+
+  const { mutate: submit, isPending: isSubmitting } = useApiMutate<{
+    token: string
+  }>({
+    path: API_PATHS.LOGIN,
+    mutationOptions: {
+      onSuccess: async (res) => {
+        console.log({ token: res.data.token })
+        login(res.data.token)
+        navigate('/dashboard')
+      },
+      onError: async (res) => {
+        snack.showSnackbar({
+          message: res?.message || 'Login failed',
+          variant: 'error',
+        })
+      },
+    },
+  })
+
   const [showPassword, setShowPassword] = useState(false)
 
   const {
@@ -25,11 +56,7 @@ export default function LoginForm() {
   })
 
   const onSubmit = (data: LoginFormData) => {
-    console.log(data)
-    snack.showSnackbar({
-      message: 'Login successful',
-      variant: 'success',
-    })
+    submit(data)
   }
 
   return (
@@ -75,6 +102,12 @@ export default function LoginForm() {
             variant="contained"
             fullWidth
             size="large"
+            disabled={isSubmitting}
+            startIcon={
+              isSubmitting ? (
+                <CircularProgress size={20} color="inherit" />
+              ) : null
+            }
             sx={{
               py: 1.4,
               fontWeight: 600,

@@ -11,7 +11,7 @@ export const useApiMutate = <TData, TVariables = unknown>({
   path,
   method = 'post',
   mutationOptions,
-  showSnackbarOnError = true,
+  showSnackbarOnError = false,
   entity,
 }: {
   path: string
@@ -40,7 +40,7 @@ export const useApiMutate = <TData, TVariables = unknown>({
         handleApiError({
           error,
           logout: () => {},
-          showSnackbarOnError: false,
+          showSnackbarOnError,
           snackError: () => {},
           entity,
         })

@@ -1,16 +1,8 @@
-import { useNavigate } from 'react-router-dom'
 import { Box, Container, Paper } from '@mui/material'
 import LoginForm from '../components/Login/Form'
 import { Header } from '../components/Login/Header'
 
 export default function LoginPage() {
-  const navigate = useNavigate()
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    navigate('/dashboard')
-  }
-
   return (
     <Box
       sx={{
@@ -31,7 +23,7 @@ export default function LoginPage() {
           }}
         >
           <Header />
-          <LoginForm onSubmit={handleSubmit} />
+          <LoginForm />
         </Paper>
       </Container>
     </Box>

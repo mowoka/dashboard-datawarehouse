@@ -9,4 +9,5 @@ export const PAGE_PATHS = {
   DASHBOARD: '/dashboard',
   PRODUCT: '/product',
   INVENTORY: '/inventory',
+  USER: '/user',
 }

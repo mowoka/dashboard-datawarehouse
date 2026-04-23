@@ -6,12 +6,14 @@ import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { loginSchema } from '../../constant/login-schema'
+import { useSnackbarContext } from '../../provider/snackbar/snackbar-context'
 // import { useNavigate } from 'react-router-dom'
 
 export type LoginFormData = yup.InferType<typeof loginSchema>
 
 export default function LoginForm() {
   // const navigate = useNavigate()
+  const snack = useSnackbarContext()
   const [showPassword, setShowPassword] = useState(false)
 
   const {
@@ -24,6 +26,10 @@ export default function LoginForm() {
 
   const onSubmit = (data: LoginFormData) => {
     console.log(data)
+    snack.showSnackbar({
+      message: 'Login successful',
+      variant: 'success',
+    })
   }
 
   return (

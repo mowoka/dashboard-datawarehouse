@@ -8,6 +8,7 @@ import TableRow from '@mui/material/TableRow'
 import Paper from '@mui/material/Paper'
 import type { UserModel } from '../../types/type-model'
 import { Box, LinearProgress, Tooltip } from '@mui/material'
+import { formatDateTime } from '../../utils/func'
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -87,7 +88,7 @@ export function TableUser({ data, isLoading = false }: TableUserProps) {
                   <IsUserActive isActive={user.isActive} />
                 </StyledTableCell>
                 <StyledTableCell align="center">
-                  {user.lastLogin.toString()}
+                  {formatDateTime(user.lastLogin)}
                 </StyledTableCell>
               </StyledTableRow>
             ))}

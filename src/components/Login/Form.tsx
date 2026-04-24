@@ -32,7 +32,6 @@ export default function LoginForm() {
     path: API_PATHS.LOGIN,
     mutationOptions: {
       onSuccess: async (res) => {
-        console.log({ token: res.data.token })
         login(res.data.token)
         navigate(PAGE_PATHS.DASHBOARD)
       },

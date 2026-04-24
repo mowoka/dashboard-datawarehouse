@@ -1,8 +1,9 @@
 import { Box, Container, Paper } from '@mui/material'
-import LoginForm from '../components/Login/Form'
-import { Header } from '../components/Login/Header'
+
 import { useAuthContext } from '../provider/auth/auth-context'
 import { Navigate } from 'react-router-dom'
+import { Header } from '../components/login/Header'
+import LoginForm from '../components/login/Form'
 
 export default function LoginPage() {
   const { token } = useAuthContext()

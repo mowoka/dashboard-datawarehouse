@@ -64,7 +64,7 @@ export default function Sidebar({
       <Box
         sx={{
           px: 2,
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          background: (theme) => theme.palette.primary.main,
           display: 'flex',
           alignItems: 'center',
           justifyContent: open ? 'space-between' : 'center',

@@ -90,7 +90,7 @@ export default function DashboardLayout() {
           position="sticky"
           elevation={0}
           sx={{
-            background: 'linear-gradient(135deg, #764ba2 0%, #667eea 100%)',
+            background: (theme) => theme.palette.primary.main,
             color: 'white',
           }}
         >

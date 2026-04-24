@@ -2,6 +2,7 @@ export const API_PATHS = {
   LOGIN: '/auth/login',
   LOGOUT: '/auth/logout',
   PROFILE: '/me',
+  GETUSERS: '/users',
 }
 
 export const PAGE_PATHS = {

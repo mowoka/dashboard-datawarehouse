@@ -6,6 +6,7 @@ import InventoryPage from './pages/InventoryPage'
 import { PrivateRoute } from './components/PrivateRoute'
 import DashboardLayout from './components/layout/DashboardLayout'
 import { PAGE_PATHS } from './constant/paths'
+import UserPage from './pages/UserPage'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route path={PAGE_PATHS.DASHBOARD} element={<DashboardPage />} />
           <Route path={PAGE_PATHS.PRODUCT} element={<ProductPage />} />
           <Route path={PAGE_PATHS.INVENTORY} element={<InventoryPage />} />
+          <Route path={PAGE_PATHS.USER} element={<UserPage />} />
         </Route>
       </Route>
     </Routes>

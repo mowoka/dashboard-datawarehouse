@@ -1,4 +1,4 @@
-export interface Pagination {
+export interface IPagination {
   pageNumber: number
   pageSize: number
   totalItems: number
@@ -9,7 +9,7 @@ export interface ApiResponse<T> {
   success: boolean
   message: string
   data: T
-  pagination?: Pagination
+  pagination?: IPagination
 }
 
 export interface ApiErrorResponse {

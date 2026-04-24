@@ -7,8 +7,11 @@ import { useApiGet } from '../hooks/use-api-get'
 import type { UserModel } from '../types/type-model'
 import { PagePagination } from '../components/Pagination'
 import { DEFAULT_VALUE_PAGINATION } from '../constant/default-value'
+import { Button } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
 
 export default function UserPage() {
+  const navigate = useNavigate()
   const [pageParams, setPageParams] = useState<{
     page: number
     pageSize: number
@@ -35,6 +38,14 @@ export default function UserPage() {
         urls={[{ label: 'Dashboard', path: '/' }]}
         currentPage="User"
       />
+      <Button
+        variant="outlined"
+        color="primary"
+        sx={{ mt: 4 }}
+        onClick={() => navigate('/user/create')}
+      >
+        + Add User
+      </Button>
       <TableUser data={users} isLoading={isTableLoading} />
       {!isTableLoading && (
         <PagePagination

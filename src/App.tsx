@@ -7,6 +7,7 @@ import { PrivateRoute } from './components/PrivateRoute'
 import DashboardLayout from './components/layout/DashboardLayout'
 import { PAGE_PATHS } from './constant/paths'
 import UserPage from './pages/UserPage'
+import CreateUserPage from './pages/CreateUserPage'
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path={PAGE_PATHS.PRODUCT} element={<ProductPage />} />
           <Route path={PAGE_PATHS.INVENTORY} element={<InventoryPage />} />
           <Route path={PAGE_PATHS.USER} element={<UserPage />} />
+          <Route path={PAGE_PATHS.CREATE_USER} element={<CreateUserPage />} />
         </Route>
       </Route>
     </Routes>

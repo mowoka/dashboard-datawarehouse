@@ -28,6 +28,7 @@ export default function SidebarNav({
 }: SidebarNavProps) {
   const navigate = useNavigate()
   const location = useLocation()
+  const urls = location.pathname.split('/')
 
   return (
     <List sx={{ px: open ? 1 : 0.5, pt: 1, flex: 1 }}>
@@ -56,7 +57,7 @@ export default function SidebarNav({
             </ListItem>
           ))
         : navItems.map((item) => {
-            const active = location.pathname === item.path
+            const active = urls.includes(item.label.toLowerCase())
             return (
               <ListItem key={item.label} disablePadding sx={{ mb: 0.5 }}>
                 <Tooltip title={!open ? item.label : ''} placement="right">

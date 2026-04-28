@@ -4,6 +4,7 @@ export const API_PATHS = {
   PROFILE: '/me',
   GETUSERS: '/users',
   ADDUSER: '/users',
+  EDITUSER: '/users',
 }
 
 export const PAGE_PATHS = {

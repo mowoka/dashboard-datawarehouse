@@ -7,8 +7,9 @@ import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
 import Paper from '@mui/material/Paper'
 import type { UserModel } from '../../types/type-model'
-import { Box, LinearProgress, Tooltip } from '@mui/material'
+import { Box, IconButton, LinearProgress, Tooltip } from '@mui/material'
 import { formatDateTime } from '../../utils/func'
+import { Edit } from '@mui/icons-material'
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -59,9 +60,14 @@ const IsUserActive = ({ isActive }: { isActive: boolean }) => {
 interface TableUserProps {
   data: UserModel[]
   isLoading?: boolean
+  onUserEdit: (userId: UserModel) => void
 }
 
-export function TableUser({ data, isLoading = false }: TableUserProps) {
+export function TableUser({
+  data,
+  isLoading = false,
+  onUserEdit,
+}: TableUserProps) {
   return (
     <Box sx={{ my: 2 }}>
       <TableContainer component={Paper}>
@@ -73,6 +79,7 @@ export function TableUser({ data, isLoading = false }: TableUserProps) {
               <StyledTableCell align="center">Role</StyledTableCell>
               <StyledTableCell align="center">Is user active</StyledTableCell>
               <StyledTableCell align="center">Last login</StyledTableCell>
+              <StyledTableCell align="center"></StyledTableCell>
             </TableRow>
           </TableHead>
 
@@ -89,6 +96,11 @@ export function TableUser({ data, isLoading = false }: TableUserProps) {
                 </StyledTableCell>
                 <StyledTableCell align="center">
                   {formatDateTime(user.lastLogin)}
+                </StyledTableCell>
+                <StyledTableCell align="center">
+                  <IconButton onClick={() => onUserEdit(user)}>
+                    <Edit />
+                  </IconButton>
                 </StyledTableCell>
               </StyledTableRow>
             ))}

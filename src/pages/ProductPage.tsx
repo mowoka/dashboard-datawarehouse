@@ -7,8 +7,13 @@ import { Breadcrumb } from '../components/Breadcrumb'
 import { TableProduct } from '../components/product/Table'
 import { PagePagination } from '../components/Pagination'
 import { DEFAULT_VALUE_PAGINATION } from '../constant/default-value'
+import { Button } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
+import { PAGE_PATHS } from '../constant/paths'
 
 export default function ProductPage() {
+  const navigate = useNavigate()
+
   const [pageParams, setPageParams] = useState<IParams>({
     page: 1,
     pageSize: 10,
@@ -34,6 +39,14 @@ export default function ProductPage() {
         urls={[{ label: 'Dashboard', path: '/' }]}
         currentPage="Product"
       />
+      <Button
+        variant="outlined"
+        color="primary"
+        sx={{ mt: 4 }}
+        onClick={() => navigate(PAGE_PATHS.CREATE_PRODUCT)}
+      >
+        + Add Product
+      </Button>
       <TableProduct
         data={products}
         isLoading={isLoading}

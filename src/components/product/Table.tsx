@@ -49,7 +49,7 @@ export function TableProduct({
           <TableHead>
             <TableRow>
               <StyledTableCell>SKU</StyledTableCell>
-              <StyledTableCell align="center">Nama</StyledTableCell>
+              <StyledTableCell align="left">Nama</StyledTableCell>
               <StyledTableCell align="center">Kategori</StyledTableCell>
               <StyledTableCell align="center"></StyledTableCell>
             </TableRow>
@@ -58,10 +58,14 @@ export function TableProduct({
           <TableBody>
             {data.map((product, index) => (
               <StyledTableRow key={index}>
-                <StyledTableCell component="th" scope="row">
+                <StyledTableCell
+                  component="th"
+                  scope="row"
+                  sx={{ fontWeight: 700 }}
+                >
                   {product.sku}
                 </StyledTableCell>
-                <StyledTableCell align="center">
+                <StyledTableCell align="left">
                   {product.productName}
                 </StyledTableCell>
                 <StyledTableCell align="center">

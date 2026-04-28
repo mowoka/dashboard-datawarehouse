@@ -6,6 +6,7 @@ export const API_PATHS = {
   ADDUSER: '/users',
   EDITUSER: '/users',
   GETPRODUCTS: '/products',
+  ADDPRODUCT: '/products',
 }
 
 export const PAGE_PATHS = {
@@ -15,4 +16,5 @@ export const PAGE_PATHS = {
   INVENTORY: '/inventory',
   USER: '/user',
   CREATE_USER: '/user/create',
+  CREATE_PRODUCT: '/product/create',
 }

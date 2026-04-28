@@ -7,6 +7,7 @@ export const API_PATHS = {
   EDITUSER: '/users',
   GETPRODUCTS: '/products',
   ADDPRODUCT: '/products',
+  EDITPRODUCT: '/products',
 }
 
 export const PAGE_PATHS = {

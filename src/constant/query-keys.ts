@@ -5,4 +5,7 @@ export const QUERY_KEYS = {
   USER: {
     list: (page: number, pageSize: number) => ['users', page, pageSize],
   },
+  PRODUCT: {
+    list: (page: number, pageSize: number) => ['products', page, pageSize],
+  },
 }

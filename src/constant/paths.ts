@@ -5,6 +5,7 @@ export const API_PATHS = {
   GETUSERS: '/users',
   ADDUSER: '/users',
   EDITUSER: '/users',
+  GETPRODUCTS: '/products',
 }
 
 export const PAGE_PATHS = {

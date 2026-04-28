@@ -4,7 +4,7 @@ import { TableUser } from '../components/user/Table'
 import { API_PATHS } from '../constant/paths'
 import { QUERY_KEYS } from '../constant/query-keys'
 import { useApiGet } from '../hooks/use-api-get'
-import type { UserModel } from '../types/type-model'
+import type { IParams, UserModel } from '../types/type-model'
 import { PagePagination } from '../components/Pagination'
 import { DEFAULT_VALUE_PAGINATION } from '../constant/default-value'
 import { Button } from '@mui/material'
@@ -22,10 +22,7 @@ export default function UserPage() {
   const snack = useSnackbarContext()
   const queryClient = useQueryClient()
 
-  const [pageParams, setPageParams] = useState<{
-    page: number
-    pageSize: number
-  }>({
+  const [pageParams, setPageParams] = useState<IParams>({
     page: 1,
     pageSize: 10,
   })

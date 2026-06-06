@@ -8,6 +8,8 @@ export const API_PATHS = {
   GETPRODUCTS: '/products',
   ADDPRODUCT: '/products',
   EDITPRODUCT: '/products',
+  GETINVENTORYBATCHES: '/inventory-batches',
+  EDITINVENTORYBATCH: '/inventory/batches',
 }
 
 export const PAGE_PATHS = {

@@ -8,4 +8,11 @@ export const QUERY_KEYS = {
   PRODUCT: {
     list: (page: number, pageSize: number) => ['products', page, pageSize],
   },
+  INVENTORY_BATCH: {
+    list: (page: number, pageSize: number) => [
+      'inventory-batches',
+      page,
+      pageSize,
+    ],
+  },
 }

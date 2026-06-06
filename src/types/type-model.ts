@@ -18,3 +18,14 @@ export interface ProductModel {
   productName: string
   category: string
 }
+
+export interface InventoryBatchModel {
+  product: ProductModel
+  picIn: Pick<UserModel, 'userId' | 'name' | 'email' | 'role'>
+  id: number
+  batchId: string
+  quantity: number
+  remainingQty: number
+  entryDate: Date
+  status: string
+}
